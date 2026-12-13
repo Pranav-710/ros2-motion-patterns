@@ -1,28 +1,18 @@
-# ROS 2 Motion Patterns
+# Turtlesim motion patterns
 
-C++ learning examples for straight motion, square paths, spirals, heading changes and repeated straight/turn segments in turtlesim.
+Some of my early ROS 2 C++ exercises for understanding Twist messages, timers and pose feedback.
 
-The original sources are in `src/`, with one executable per file. These exercises demonstrate Twist commands, timer callbacks and pose feedback where implemented.
-
-## Run (after building)
-
-```bash
-ros2 run turtlesim turtlesim_node
-```
-
-In another sourced terminal, run one example at a time:
-
-```bash
-ros2 run motion_patterns square
-# or: ros2 run motion_patterns spiral
-# or: ros2 run motion_patterns straight
-```
-
-Do not run multiple motion publishers simultaneously. These are simulation exercises, not verified real-robot trajectory controllers.
+| Example | Motion |
+| --- | --- |
+| straight, straight2 | Straight line |
+| square, square2 | Square |
+| spiral | Spiral |
+| angle | Heading change |
+| generic | Repeated forward motion and turns |
 
 ## Build
 
-In a sourced ROS 2 terminal (install ROS 2, rosdep and colcon first):
+With ROS 2, colcon and rosdep installed and sourced:
 
 ```bash
 mkdir -p ~/mini_projects_ws/src
@@ -34,4 +24,18 @@ colcon build --packages-select motion_patterns
 source install/setup.bash
 ```
 
-Source the workspace in each terminal. Build and runtime verification of this extracted package are pending. Source copied without algorithm changes from [Project](https://github.com/Pranav-710/Project); original attribution and Apache-2.0 license are retained.
+Start turtlesim:
+
+```bash
+ros2 run turtlesim turtlesim_node
+```
+
+In another sourced terminal, choose one executable at a time:
+
+```bash
+ros2 run motion_patterns square
+```
+
+Replace square with any example from the table. These programs are meant for simulation, not for driving a real robot.
+
+Original [source files](src) from [Project](https://github.com/Pranav-710/Project). Standalone build/runtime check pending. [Apache-2.0 license](LICENSE).
